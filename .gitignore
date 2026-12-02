@@ -8,3 +8,6 @@ build/
 
 # macOS
 .DS_Store
+
+# Local configuration
+application-local.properties
