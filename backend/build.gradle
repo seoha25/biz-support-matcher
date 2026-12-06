@@ -40,6 +40,7 @@ dependencies {
     testAnnotationProcessor 'org.projectlombok:lombok'
     implementation 'org.springframework.modulith:spring-modulith-core'
     testImplementation 'org.springframework.modulith:spring-modulith-starter-test'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
 }
 
 tasks.named('test') {
