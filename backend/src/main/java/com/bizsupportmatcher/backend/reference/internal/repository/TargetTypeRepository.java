@@ -5,10 +5,14 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
-public interface TargetTypeRepository extends JpaRepository<TargetType, Byte> {
+public interface TargetTypeRepository
+        extends JpaRepository<TargetType, Byte> {
+
+    List<TargetType> findAllByOrderBySortOrderAsc();
 
     Optional<TargetType> findByCode(String code);
 
-    List<TargetType> findAllByOrderBySortOrderAsc();
+    long countByTargetTypeIdIn(Set<Byte> targetTypeIds);
 }

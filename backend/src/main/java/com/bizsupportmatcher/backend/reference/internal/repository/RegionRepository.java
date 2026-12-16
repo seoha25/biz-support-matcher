@@ -8,11 +8,15 @@ import java.util.Optional;
 
 public interface RegionRepository extends JpaRepository<Region, Short> {
 
-    Optional<Region> findByRegionCode(String regionCode);
+    List<Region> findAllByParentIsNullAndIsActiveTrue();
+
+    List<Region> findAllByParent_RegionIdAndIsActiveTrue(
+            Short parentId
+    );
 
     List<Region> findAllByIsActiveTrue();
 
-    List<Region> findAllByParentIsNullAndIsActiveTrue();
+    Optional<Region> findByRegionCode(String regionCode);
 
-    List<Region> findAllByParent_RegionIdAndIsActiveTrue(Short parentId);
+    boolean existsByRegionIdAndIsActiveTrue(Short regionId);
 }
